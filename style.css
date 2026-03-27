@@ -1,0 +1,159 @@
+.testimonials {
+    display: flex;
+    align-items: center;
+    /* Centraliza verticalmente */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    padding: 1rem;
+    /* Reduzi o padding de 4rem para evitar overflow */
+    box-sizing: border-box;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto auto;
+}
+
+.testimonials__grid {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.testimonial {
+    padding: 0.5rem;
+    border-radius: 10px;
+    background-color: white;
+    ;
+}
+
+/* Card 1 (roxo grande) */
+.testimonial:nth-child(1) {
+    grid-column: span 2;
+    background-color: hsl(263, 55%, 52%);
+    color: white;
+}
+
+/* Card 2 (cinza escuro) */
+.testimonial:nth-child(2) {
+    background-color: hsl(217, 19%, 35%);
+    color: white;
+}
+
+/* Card 3 (branco alto - direita) */
+.testimonial:nth-child(3) {
+    grid-row: span 2;
+}
+
+/* Card 4 (branco pequeno) */
+.testimonial:nth-child(4) {
+    background-color: white;
+}
+
+/* Card 5 (escuro grande embaixo) */
+.testimonial:nth-child(5) {
+    grid-column: span 2;
+    background-color: hsl(219, 29%, 14%);
+    color: white;
+}
+
+.testimonial__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.testimonial__avatar img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.testimonial__name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.testimonial__status {
+    font-size: 0.75rem;
+    opacity: 0.5;
+}
+
+.testimonial__highlight {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.testimonial__text {
+    opacity: 0.7;
+    font-size: 0.8rem;
+}
+
+/* Ajustes de Contraste */
+/* Para cards escuros: */
+.testimonial--large,
+.testimonial:nth-child(2),
+.testimonial:nth-child(5) {
+    color: hsl(0, 0%, 100%);
+}
+
+
+/* Para cards claros: */
+.testimonial:nth-child(3),
+.testimonial:nth-child(4) {
+    color: hsl(217, 19%, 35%);
+}
+
+/* Detalhe especial (aspas no card roxo) */
+.testimonial--large {
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial--large::after {
+    content: "“";
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    font-size: 10rem;
+    color: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsividade (Mobile First) */
+.testimonials__grid {
+    grid-template-columns: 1fr;
+}
+
+/* Ajuste importante para mobile
+Evitar que spans quebrem layout: */
+@media (max-width: 599px) {
+    .testimonials__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial:nth-child(1),
+    .testimonial:nth-child(3),
+    .testimonial:nth-child(5) {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+    .testimonials__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .testimonials__grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: auto auto;
+        /* Define apenas duas linhas fixas */
+        gap: 1.5rem;
+        width: 100%;
+    }
+}
